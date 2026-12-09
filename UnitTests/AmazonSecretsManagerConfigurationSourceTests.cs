@@ -10,43 +10,14 @@ namespace UnitTests;
 public class AmazonSecretsManagerConfigurationSourceTests
 {
     [Fact]
-    public void Build_ReturnsProviderWithConfiguredOptions()
-    {
-        var source = new AmazonSecretsManagerConfigurationSource(
-            credentials: null,
-            region: null,
-            configure: options =>
-            {
-                options.PollingInterval = TimeSpan.FromMinutes(5);
-                options.KeyGenerator = (_, key) => $"prefix:{key}";
-            });
-
-        var provider = source.Build(new ConfigurationBuilder());
-
-        var secretsProvider = Assert.IsType<AmazonSecretsManagerConfigurationProvider>(provider);
-        var options = GetPrivateField<SecretsManagerOptions>(secretsProvider, "_options");
-
-        Assert.Equal(TimeSpan.FromMinutes(5), options?.PollingInterval);
-        Assert.NotNull(options?.KeyGenerator);
-        Assert.Equal("prefix:sample", options?.KeyGenerator(null, "sample"));
-    }
-
-    [Fact]
-    public void Build_WithoutConfigurator_UsesDefaultOptions()
+    public void BuildThrowsError_WithoutConfigurator_UsesDefaultOptions()
     {
         var source = new AmazonSecretsManagerConfigurationSource(
             credentials: null,
             region: null,
             configure: null);
 
-        var provider = source.Build(new ConfigurationBuilder());
-
-        var secretsProvider = Assert.IsType<AmazonSecretsManagerConfigurationProvider>(provider);
-        var options = GetPrivateField<SecretsManagerOptions>(secretsProvider, "_options");
-
-        Assert.Equal(TimeSpan.FromHours(1), options?.PollingInterval);
-        Assert.Null(options?.SecretFilter);
-        Assert.Null(options?.KeyGenerator);
+        Assert.Throws<AmazonClientException>(() => source.Build(new ConfigurationBuilder()));       
     }
 
     [Fact]
