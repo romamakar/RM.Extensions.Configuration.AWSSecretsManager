@@ -33,7 +33,7 @@ jobs:
       run: dotnet test UnitTests/UnitTests.csproj -c Release --no-build
 
     - name: Pack NuGet package
-      run: dotnet pack RM.Extensions.Configuration.AWSSecretsManager\RM.Extensions.Configuration.AWSSecretsManager.csproj -c Release --no-build -o out /p:Version=${TAG_VERSION}
+      run: dotnet pack RM.Extensions.Configuration.AWSSecretsManager/RM.Extensions.Configuration.AWSSecretsManager.csproj -c Release --no-build -o out /p:Version=${TAG_VERSION}
 
     # - name: Publish to NuGet.org
     #   run: dotnet nuget push "out/*.nupkg" \
